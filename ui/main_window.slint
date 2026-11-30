@@ -1,7 +1,7 @@
 export { AboutDialog } from "about_dialog.slint";
-import { Button, VerticalBox } from "std-widgets.slint";
+import { TextButton, MaterialWindow } from "../material-1.1.0/material.slint";
 
-export component MainWindow inherits Window {
+export component MainWindow inherits MaterialWindow {
     
     width: 500px;
     height: 600px;
@@ -17,13 +17,12 @@ export component MainWindow inherits Window {
     callback update_stats();
     callback open_about_dialog();
 
-    Button {
+    TextButton {
         x: 10px;
         y: 10px;        
         text: "About";
         clicked => { root.open_about_dialog() }
     }
-
 
     Timer {
         interval: 1s;
@@ -31,10 +30,10 @@ export component MainWindow inherits Window {
             root.update_stats();
         }
     }
-
+    
     VerticalLayout {
         x: 10px;
-        y: 50px;
+        y: 55px;
 
         Text {
             text: "Physical CPU cores: " + root.cpu_cores;
