@@ -1,5 +1,9 @@
-[target.x86_64-pc-windows-gnullvm]
+[target.x86_64-unknown-linux-gnu]
+rustflags = [
+    "-C", "targer-feature=+crt-static"
+]
 
+[target.x86_64-pc-windows-gnullvm]
 rustflags = [
     "-C", "target-feature=+crt-static",
     "-C", "link-args=-static"
