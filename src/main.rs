@@ -3,15 +3,9 @@
 slint::include_modules!();
 
 use cool_system_monitor::sys_output::{
-    print_available_ram, 
-    print_cores_usage, 
-    print_cpu_usage, 
-    print_free_ram, 
-    print_phys_cpu,
-    print_total_ram, 
-    print_used_ram, 
-    refresh_cpu_usage, 
-    refresh_ram_usage,
+    print_available_ram, print_cores_usage, print_cpu_usage, print_free_ram, print_free_swap,
+    print_phys_cpu, print_total_ram, print_total_swap, print_used_ram, print_used_swap,
+    refresh_cpu_usage, refresh_ram_usage,
 };
 
 fn main() -> Result<(), slint::PlatformError> {
@@ -40,6 +34,9 @@ fn main() -> Result<(), slint::PlatformError> {
         window.set_ram_available(print_available_ram() as i32);
         window.set_ram_free(print_free_ram() as i32);
         window.set_ram_used(print_used_ram() as i32);
+        window.set_swap_total(print_total_swap() as i32);
+        window.set_swap_free(print_free_swap() as i32);
+        window.set_swap_used(print_used_swap() as i32);
     });
 
     main_window.run()

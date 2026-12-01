@@ -13,6 +13,9 @@ export component MainWindow inherits MaterialWindow {
     in property <int> ram_available: 0;
     in property <int> ram_free: 0;
     in property <int> ram_used: 0;
+    in property <int> swap_total: 0;
+    in property <int> swap_free: 0;
+    in property <int> swap_used: 0;
 
     callback update_stats();
     callback open_about_dialog();
@@ -67,6 +70,21 @@ export component MainWindow inherits MaterialWindow {
 
         Text {
             text: "Used RAM: " + root.ram_used;
+            font-size: 16px;
+        }
+
+        Text {
+            text: "Total Swap: " + root.swap_total;
+            font-size: 16px;
+        }
+
+        Text {
+            text: "Free Swap: " + root.swap_free;
+            font-size: 16px;
+        }
+
+        Text {
+            text: "Used Swap: " + root.swap_used;
             font-size: 16px;
         }
     }
