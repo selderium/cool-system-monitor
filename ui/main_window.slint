@@ -1,5 +1,9 @@
 export { AboutDialog } from "about_dialog.slint";
-import { TextButton, MaterialWindow } from "../material-1.1.0/material.slint";
+import {
+    TextButton,
+    MaterialWindow,
+    ScrollView,
+} from "../material-1.1.0/material.slint";
 
 export component MainWindow inherits MaterialWindow {
     
@@ -9,6 +13,7 @@ export component MainWindow inherits MaterialWindow {
     preferred-width: 500px;
     preferred-height: 600px;
 
+    in property <string> cpu_arch: "";
     in property <int> cpu_cores: 0;
     in property <int> cpu_usage: 0;
     in property <[int]> cores_usage: [];
@@ -16,16 +21,12 @@ export component MainWindow inherits MaterialWindow {
     in property <int> ram_available: 0;
     in property <int> ram_free: 0;
     in property <int> ram_used: 0;
+    in property <int> swap_total: 0;
+    in property <int> swap_free: 0;
+    in property <int> swap_used: 0;
 
     callback update_stats();
     callback open_about_dialog();
-
-    TextButton {
-        x: 10px;
-        y: 8px;        
-        text: "About";
-        clicked => { root.open_about_dialog() }
-    }
 
     Timer {
         interval: 1s;
@@ -33,45 +34,79 @@ export component MainWindow inherits MaterialWindow {
             root.update_stats();
         }
     }
-    
-    VerticalLayout {
-        padding: 20px;
-        x: 1px;
-        y: 30px;
 
-        Text {
-            text: "Physical CPU cores: " + root.cpu_cores;
-            font-size: 16px;
-        }
+    ScrollView {
+        width: parent.width;
+        height: parent.height;
 
-        Text {
-            text: "CPU Usage: " + root.cpu_usage + "%";
-            font-size: 16px;
-        }
+        VerticalLayout {
+            padding-left: 10px;
+            padding-top: 10px;
 
-        for usage[i] in root.cores_usage: Text {
-            text: "Core " + (i + 1) + ": " + usage + "%";
-            font-size: 16px;
-        }
+            HorizontalLayout {
+                alignment: start;
+                padding-bottom: 5px;
 
-        Text {
-            text: "Total RAM: " + root.ram_total;
-            font-size: 16px;
-        }
+                TextButton {
+                    text: "About";
+                    clicked => { root.open_about_dialog() }
+                }
+            }
 
-        Text {
-            text: "Available RAM: " + root.ram_available;
-            font-size: 16px;
-        }
+            Text {
+                text: "CPU architecture: " + root.cpu_arch;
+                font-size: 16px;
+            }
 
-        Text {
-            text: "Free RAM: " + root.ram_free;
-            font-size: 16px;
-        }
+            Text {
+                text: "Physical CPU cores: " + root.cpu_cores;
+                font-size: 16px;
+            }
 
-        Text {
-            text: "Used RAM: " + root.ram_used;
-            font-size: 16px;
+            Text {
+                text: "CPU Usage: " + root.cpu_usage + "%";
+                font-size: 16px;
+            }
+
+            for usage[i] in root.cores_usage: Text {
+                text: "CPU Core " + (i + 1) + " Usage: " + usage + "%";
+                font-size: 16px;
+            }
+
+            Text {
+                text: "Total RAM: " + root.ram_total;
+                font-size: 16px;
+            }
+
+            Text {
+                text: "Available RAM: " + root.ram_available;
+                font-size: 16px;
+            }
+
+            Text {
+                text: "Free RAM: " + root.ram_free;
+                font-size: 16px;
+            }
+
+            Text {
+                text: "Used RAM: " + root.ram_used;
+                font-size: 16px;
+            }
+
+            Text {
+                text: "Total Swap: " + root.swap_total;
+                font-size: 16px;
+            }
+
+            Text {
+                text: "Free Swap: " + root.swap_free;
+                font-size: 16px;
+            }
+
+            Text {
+                text: "Used Swap: " + root.swap_used;
+                font-size: 16px;
+            }
         }
     }
 }
