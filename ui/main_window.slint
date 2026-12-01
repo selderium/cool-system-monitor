@@ -6,6 +6,7 @@ export component MainWindow inherits MaterialWindow {
     preferred-width: 500px;
     preferred-height: 600px;
 
+    in property <string> cpu_arch: "";
     in property <int> cpu_cores: 0;
     in property <int> cpu_usage: 0;
     in property <[int]> cores_usage: [];
@@ -43,6 +44,11 @@ export component MainWindow inherits MaterialWindow {
                     text: "About";
                     clicked => { root.open_about_dialog() }
                 }
+            }
+
+            Text {
+                text: "CPU architecture: " + root.cpu_arch;
+                font-size: 16px;
             }
 
             Text {

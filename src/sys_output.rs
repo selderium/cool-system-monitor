@@ -13,6 +13,10 @@ pub fn refresh_ram_usage() {
     SYSTEM.with_borrow_mut(|sys| sys.refresh_memory());
 }
 
+pub fn print_cpu_arch() -> String {
+    System::cpu_arch()
+}
+
 pub fn print_phys_cpu() -> i32 {
     System::physical_core_count().unwrap_or(0) as i32
 }
