@@ -3,8 +3,11 @@ import { TextButton, MaterialWindow } from "../material-1.1.0/material.slint";
 
 export component MainWindow inherits MaterialWindow {
     
-    width: 500px;
-    height: 600px;
+    title: "cool-system-monitor";
+    min-width: 400px;
+    min-height: 500px;
+    preferred-width: 500px;
+    preferred-height: 600px;
 
     in property <int> cpu_cores: 0;
     in property <int> cpu_usage: 0;
@@ -19,7 +22,7 @@ export component MainWindow inherits MaterialWindow {
 
     TextButton {
         x: 10px;
-        y: 10px;        
+        y: 8px;        
         text: "About";
         clicked => { root.open_about_dialog() }
     }
@@ -32,8 +35,9 @@ export component MainWindow inherits MaterialWindow {
     }
     
     VerticalLayout {
-        x: 10px;
-        y: 55px;
+        padding: 20px;
+        x: 1px;
+        y: 30px;
 
         Text {
             text: "Physical CPU cores: " + root.cpu_cores;
