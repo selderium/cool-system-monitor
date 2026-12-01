@@ -1,8 +1,12 @@
 export { AboutDialog } from "about_dialog.slint";
-import { TextButton, MaterialWindow, ScrollView } from "../material-1.1.0/material.slint";
+import {
+    TextButton,
+    MaterialWindow,
+    ScrollView,
+} from "../material-1.1.0/material.slint";
 
 export component MainWindow inherits MaterialWindow {
-    
+
     preferred-width: 500px;
     preferred-height: 600px;
 
@@ -27,7 +31,7 @@ export component MainWindow inherits MaterialWindow {
             root.update_stats();
         }
     }
-    
+
     ScrollView {
         width: parent.width;
         height: parent.height;
@@ -62,7 +66,7 @@ export component MainWindow inherits MaterialWindow {
             }
 
             for usage[i] in root.cores_usage: Text {
-                text: "Core " + (i + 1) + ": " + usage + "%";
+                text: "CPU Core " + (i + 1) + " Usage: " + usage + "%";
                 font-size: 16px;
             }
 
