@@ -1,4 +1,4 @@
-export { AboutDialog } from "about_dialog.slint";
+import { AboutDialog } from "about_dialog.slint";
 import {
     TextButton,
     MaterialWindow,
@@ -23,7 +23,11 @@ export component MainWindow inherits MaterialWindow {
     in property <int> swap_used: 0;
 
     callback update_stats();
-    callback open_about_dialog();
+
+    about_dialog := AboutDialog {
+        width: root.width;
+        height: root.height;
+    }
 
     Timer {
         interval: 1s;
@@ -46,7 +50,7 @@ export component MainWindow inherits MaterialWindow {
 
                 TextButton {
                     text: "About";
-                    clicked => { root.open_about_dialog() }
+                    clicked => { about_dialog.show() }
                 }
             }
 

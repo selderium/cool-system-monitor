@@ -11,12 +11,6 @@ use cool_system_monitor::sys_output::{
 fn main() -> Result<(), slint::PlatformError> {
     let main_window = MainWindow::new().unwrap();
 
-    // Open dialog window
-    main_window.on_open_about_dialog(move || {
-        let about_dialog = AboutDialog::new().unwrap();
-        about_dialog.show().unwrap();
-    });
-
     // Static stats
 
     main_window.set_cpu_arch(print_cpu_arch().into());
