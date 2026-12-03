@@ -1,5 +1,1 @@
-cat << 'EOF' >> .gitattributes
 * text=auto eol=lf
-EOF
-git add .gitattributes
-git add --renormalize .
