@@ -6,7 +6,6 @@ edition = "2024"
 [dependencies]
 sysinfo = "0.40.4"
 slint = "1.19.1"
-appimage = "0.4.0"
 
 [build-dependencies]
 slint-build = "1.19.1"
