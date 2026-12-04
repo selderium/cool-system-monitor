@@ -3,5 +3,5 @@ Type=Application
 Name=cool-system-monitor
 Exec=cool-system-monitor
 Icon=cool-system-monitor
-Categories=System;monitor;
+Categories=System;Monitor;
 Terminal=false
