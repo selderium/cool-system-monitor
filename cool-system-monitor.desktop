@@ -1,4 +1,3 @@
-cat << 'EOF' > cool-system-monitor.desktop
 [Desktop Entry]
 Type=Application
 Name=cool-system-monitor
@@ -6,4 +5,3 @@ Exec=cool-system-monitor
 Icon=cool-system-monitor
 Categories=System;monitor;
 Terminal=false
-EOF
